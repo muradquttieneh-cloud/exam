@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أرقام مسموح لها بالدخول</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#1b2a3a;max-width:700px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #d9e3ee;border-radius:12px;padding:14px;margin:10px 0}
+h1{font-size:20px;margin:0 0 6px}
+h2{font-size:17px;margin:0 0 8px}
+label{display:block;margin:8px 0 4px;font-weight:700}
+input,textarea{width:100%;padding:11px;border:1px solid #bccad8;border-radius:8px;font:inherit;font-size:16px;box-sizing:border-box}
+button{padding:11px 16px;border:0;border-radius:8px;background:#1769aa;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}
+button.green{background:#0a6a45}
+button.gray{background:#fff;color:#1b2a3a;border:1px solid #bccad8}
+.muted{color:#5a6a7a;font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{padding:8px;border-bottom:1px solid #e6ecf2;text-align:right;font-size:14px}
+.namein{width:100%;padding:6px 8px;font-size:13px}
+.wabtn{background:#25D366;color:#fff;padding:7px 9px;font-size:13px;margin-top:0;white-space:nowrap}
+.delbtn{background:#fff;color:#b3261e;border:1px solid #f0c4c0;padding:7px 9px;font-size:13px;margin-top:0}
+.tablewrap{overflow-x:auto}
+.stat{font-weight:700;color:#0a6a45}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>أرقام الجوال المسموح لها بالدخول</h1>
+</div>
+
+<div class="card">
+  <h2>إضافة رقم</h2>
+  <label>رقم الجوال</label>
+  <input id="phone" placeholder="05XXXXXXXX" inputmode="tel">
+  <label>الاسم واسم العائلة</label>
+  <input id="stdName" placeholder="أحمد محمد خليل">
+  <button onclick="addOne()">إضافة</button>
+</div>
+
+<div class="card">
+  <h2>إضافة قائمة أرقام</h2>
+  <p class="muted">كل رقم في سطر، ويمكن معه الاسم: 0501234567 - أحمد محمد خليل</p>
+  <textarea id="bulk" rows="6" placeholder="0501234567 - أحمد محمد خليل&#10;0521234567 - سامي خليل"></textarea>
+  <button onclick="addBulk()">إضافة القائمة</button>
+</div>
+
+<div class="card">
+  <h2>رابط الامتحان</h2>
+  <label>يوضع مرة واحدة ويُحفظ</label>
+  <input id="examLink" placeholder="https://...">
+  <button class="gray" onclick="saveLink()">حفظ الرابط</button>
+</div>
+
+<div class="card">
+  <h2>الأرقام المسجلة</h2>
+  <input id="search" placeholder="بحث بالاسم أو الرقم..." oninput="render()">
+  <p id="stats" class="muted stat"></p>
+  <div id="list"></div>
+  <button class="green" onclick="downloadAllowed()">تنزيل ملف الأرقام (allowed.json)</button>
+  <button class="gray" onclick="copyNums()">نسخ الأرقام</button>
+  <p class="muted" id="msg"></p>
+</div>
+
+<script>
+const IDX_KEY='admin-codes-index-v1';
+const LINK_KEY='admin-exam-link-v1';
+
+function normalizePhone(p){
+  p=String(p||'').trim().replace(/[^0-9]/g,'');
+  if(p.startsWith('00972'))p='0'+p.slice(5);
+  else if(p.startsWith('972'))p='0'+p.slice(3);
+  if(/^5[0-9]{8}$/.test(p))p='0'+p;
+  return p;
+}
+function valid(p){ return /^05[0-9]{8}$/.test(p); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function parseLine(line){
+  line=String(line||'').trim();
+  if(!line) return null;
+  const seps=[' - ',' | ',' , ',',',':','|','\t'];
+  for(let i=0;i<seps.length;i++){
+    const idx=line.indexOf(seps[i]);
+    if(idx>0){
+      const a=line.slice(0,idx).trim(), b=line.slice(idx+seps[i].length).trim();
+      const pa=normalizePhone(a), pb=normalizePhone(b);
+      if(valid(pa)&&!valid(pb)) return {p:pa,name:b};
+      if(valid(pb)&&!valid(pa)) return {p:pb,name:a};
+    }
+  }
+  return {p:normalizePhone(line), name:''};
+}
+function loadIndex(){ try{ const a=JSON.parse(localStorage.getItem(IDX_KEY)); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function saveIndex(){ try{ localStorage.setItem(IDX_KEY, JSON.stringify(INDEX)); }catch(e){} }
+let INDEX=loadIndex().filter(function(r){ return r && valid(normalizePhone(r.p)); }).map(function(r){ return {p:normalizePhone(r.p), name:r.name||''}; });
+
+function upsert(phone, name){
+  phone=normalizePhone(phone);
+  const nm=String(name||'').trim();
+  for(let i=0;i<INDEX.length;i++){
+    if(INDEX[i].p===phone){ if(nm) INDEX[i].name=nm; saveIndex(); return false; }
+  }
+  INDEX.push({p:phone, name:nm}); saveIndex(); return true;
+}
+function addOne(){
+  const p=normalizePhone(document.getElementById('phone').value);
+  const n=document.getElementById('stdName').value;
+  const msg=document.getElementById('msg');
+  if(!valid(p)){ msg.textContent='رقم غير صحيح'; return; }
+  const added=upsert(p,n);
+  msg.textContent = added ? 'تمت الإضافة' : 'الرقم موجود مسبقًا (تم تحديث الاسم)';
+  document.getElementById('phone').value=''; document.getElementById('stdName').value='';
+  render();
+}
+function addBulk(){
+  const lines=document.getElementById('bulk').value.split(/\n+/).map(parseLine).filter(Boolean);
+  let added=0, bad=0;
+  lines.forEach(function(x){
+    if(!valid(x.p)){ bad++; return; }
+    if(upsert(x.p,x.name)) added++;
+  });
+  document.getElementById('msg').textContent='أُضيف '+added+' رقم'+(bad?(' · تجاهل '+bad+' سطر غير صحيح'):'');
+  document.getElementById('bulk').value='';
+  render();
+}
+function removePhone(p){
+  const r=INDEX.find(function(x){return x.p===p;});
+  if(!confirm('حذف '+(r&&r.name?(r.name+' ('+p+')'):p)+'؟')) return;
+  INDEX=INDEX.filter(function(x){ return x.p!==p; });
+  saveIndex(); render();
+}
+function saveName(p,v){
+  const r=INDEX.find(function(x){return x.p===p;});
+  if(r){ r.name=String(v||'').trim(); saveIndex(); }
+}
+function render(){
+  const box=document.getElementById('list');
+  const stats=document.getElementById('stats');
+  const q=document.getElementById('search').value.trim();
+  stats.textContent='المجموع: '+INDEX.length+' رقم';
+  if(!INDEX.length){ box.innerHTML='<p class="muted">لا توجد أرقام بعد.</p>'; return; }
+  const rows=INDEX.filter(function(r){ return !q || r.p.indexOf(q)>-1 || (r.name||'').indexOf(q)>-1; });
+  if(!rows.length){ box.innerHTML='<p class="muted">لا نتائج.</p>'; return; }
+  let html='<div class="tablewrap"><table><tr><th>الرقم</th><th>الاسم واسم العائلة</th><th></th></tr>';
+  rows.forEach(function(r){
+    html+='<tr>'
+      +'<td><b>'+r.p+'</b></td>'
+      +'<td><input class="namein" value="'+esc(r.name)+'" placeholder="الاسم واسم العائلة" onchange="saveName(\''+r.p+'\',this.value)"></td>'
+      +'<td><button type="button" class="wabtn" onclick="shareWA(\''+r.p+'\')">واتساب</button> '
+      +'<button type="button" class="delbtn" onclick="removePhone(\''+r.p+'\')">حذف</button></td>'
+      +'</tr>';
+  });
+  box.innerHTML=html+'</table></div>';
+}
+function saveLink(){ try{ localStorage.setItem(LINK_KEY, document.getElementById('examLink').value.trim()); }catch(e){} document.getElementById('msg').textContent='تم حفظ الرابط'; }
+function getLink(){ try{ return localStorage.getItem(LINK_KEY)||''; }catch(e){ return ''; } }
+function waIntl(phone){ let p=normalizePhone(phone); if(p.startsWith('0')) p='972'+p.slice(1); return p; }
+function shareWA(p){
+  const link=getLink();
+  if(!link){ alert('ضع رابط الامتحان أولاً في الأعلى واحفظه.'); return; }
+  const r=INDEX.find(function(x){return x.p===p;});
+  const name=(r&&r.name)?(' '+r.name):'';
+  const msg='مرحبا'+name+'،\nرابط الامتحان:\n'+link+'\n\nادخل برقم جوالك المسجل.';
+  window.open('https://wa.me/'+waIntl(p)+'?text='+encodeURIComponent(msg),'_blank');
+}
+function numbers(){ return INDEX.map(function(r){ return r.p; }); }
+function downloadAllowed(){
+  const data=JSON.stringify(numbers(), null, 0);
+  const blob=new Blob([data], {type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='allowed.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  document.getElementById('msg').textContent='تم تنزيل allowed.json — ارفعه إلى GitHub (Add file → Upload files).';
+}
+function copyNums(){
+  const t=numbers().join('\n');
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ document.getElementById('msg').textContent='تم نسخ الأرقام'; }); }
+  else { const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); document.getElementById('msg').textContent='تم نسخ الأرقام'; }
+}
+(function(){
+  document.getElementById('examLink').value=getLink();
+  render();
+})();
+</script>
+</body>
+</html>
