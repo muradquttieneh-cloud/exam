@@ -107,35 +107,48 @@ body.watermark-bg {
 }
 </style>
 <script>
-document.addEventListener('DOMContentLoaded', function(){
-  // تحقق عدم تكرار
-  if(document.body.classList.contains('watermark-bg')) return;
-  // إعداد كانفاس لرسم النص العبري كصورة
+function buildWatermark(text){
   const canvas = document.createElement('canvas');
-  canvas.width = 530; canvas.height = 110;
+  canvas.width = 700; canvas.height = 140;
   const ctx = canvas.getContext('2d');
-  ctx.globalAlpha = 0.065; // الشفافية النهائية
-  ctx.font = 'bold 41px "Noto Sans Hebrew", Arial, Segoe UI, Tahoma, sans-serif';
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.globalAlpha = 0.085;
+  ctx.font = 'bold 34px "Noto Sans Hebrew", Arial, Segoe UI, Tahoma, sans-serif';
   ctx.fillStyle = '#142d48';
   ctx.textBaseline = 'middle';
   ctx.save();
-  ctx.translate(50,55);
-  ctx.rotate(-0.2); // زاوية خفيفة
-  ctx.fillText('קוטינה מראד  קוטינה מראד  קוטינה מראד', 0, 0);
+  ctx.translate(20,70);
+  ctx.rotate(-0.22);
+  ctx.fillText(text, 0, 0);
   ctx.restore();
-  // حوّل الكانفاس لصورة
-  const dataUrl = 'url(' + canvas.toDataURL('image/png') + ')';
+  return 'url(' + canvas.toDataURL('image/png') + ')';
+}
+function applyWatermark(text){
+  const dataUrl = buildWatermark(text);
   document.body.style.backgroundImage = dataUrl;
   document.body.classList.add('watermark-bg');
-  // طبّقها أيضاً على البطاقات حتى تظهر داخل مربعات الأسئلة
-  const style = document.createElement('style');
-  style.textContent = '.card, .menu-btn, .opt, .exam-grid button, .cat-btn, .part-btn, .resrow, .side { background-image: ' + dataUrl + '; background-repeat: repeat; background-size: 530px 110px; }'
-    + '.card{background-color:rgba(255,255,255,0.82);}'
-    + '.opt, .exam-grid button, .cat-btn, .part-btn, .resrow { background-color:rgba(255,255,255,0.82); }'
-    + '.menu-btn{background-color:rgba(255,255,255,0.90);}'
+  let style = document.getElementById('watermark-dynamic-style');
+  if(!style){ style = document.createElement('style'); style.id='watermark-dynamic-style'; document.head.appendChild(style); }
+  style.textContent = '.card, .menu-btn, .opt, .exam-grid button, .cat-btn, .part-btn, .resrow, .side, .numbers button { background-image: ' + dataUrl + ' !important; background-repeat: repeat !important; background-size: 700px 140px !important; }'
+    + '.card{background-color:rgba(255,255,255,0.82) !important;}'
+    + '.opt, .exam-grid button, .cat-btn, .part-btn, .resrow, .numbers button { background-color:rgba(255,255,255,0.82) !important; }'
+    + '.menu-btn{background-color:rgba(255,255,255,0.90) !important;}'
     + '.menu-btn.primary{background-color:rgba(23,105,170,0.88) !important; color:#fff;}'
     + '.menu-btn[style*="background:#0a7a52"]{background-color:rgba(10,122,82,0.88) !important; color:#fff !important;}';
-  document.head.appendChild(style);
+}
+function updateUserWatermark(){
+  const a = (typeof getAuth === 'function') ? getAuth() : null;
+  let text = 'קוטינה מראד';
+  if(a && a.phone){
+    const who = (a.name ? (a.name + ' ') : '') + a.phone;
+    text = who + '   ' + who + '   ' + who;
+  } else {
+    text = 'קוטינה מראד   קוטינה מראד   קוטינה מראד';
+  }
+  applyWatermark(text);
+}
+document.addEventListener('DOMContentLoaded', function(){
+  updateUserWatermark();
 });
 </script>
 
@@ -197,7 +210,7 @@ document.addEventListener('DOMContentLoaded', function(){
     <h2 id="position">שאלה 1 מתוך 50</h2>
     <span id="timer" class="timer">90:00</span>
   </div>
-  <div id="wm" class="muted" style="font-size:11px;margin:-2px 0 6px"></div>
+  <div id="wm" style="font-size:12px;margin:-2px 0 6px;color:#1769aa;font-weight:700"></div>
   <div class="progress"><span id="bar"></span></div>
   <div id="qmeta" class="qmeta"></div>
   <div id="qtext" class="qtext"></div>
@@ -225,7 +238,7 @@ document.addEventListener('DOMContentLoaded', function(){
     <button onclick="goMenu()" style="background:#fff;border:1px solid #dbe3ec;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;color:#1769aa;font-weight:700">חזרה לתפריט</button>
   </div>
   <h2>סיכום המבחן</h2>
-  <p class="muted" id="wm2" style="text-align:center;font-size:12px"></p>
+  <p id="wm2" style="text-align:center;font-size:13px;color:#1769aa;font-weight:700"></p>
   <p class="muted" id="result" style="text-align:center"></p>
   <p class="score" id="score"></p>
   <div class="reslist" id="reslist"></div>
@@ -275,11 +288,12 @@ let ALLOWED = [];
 try { ALLOWED = JSON.parse(document.getElementById('alloweddata').textContent || '[]'); } catch(e) { ALLOWED = []; }
 let allowedReady = false;
 function onePhone(x){
-  if(x && typeof x === 'object') x = x.p || x.phone || x.number || '';
-  return normalizePhone(x);
+  let name = '';
+  if(x && typeof x === 'object'){ name = x.name || x.n || ''; x = x.p || x.phone || x.number || ''; }
+  return {p: normalizePhone(x), name: String(name||'').trim()};
 }
 function normList(v){
-  return (Array.isArray(v) ? v : []).map(onePhone).filter(x => /^05[0-9]{8}$/.test(x));
+  return (Array.isArray(v) ? v : []).map(onePhone).filter(x => /^05[0-9]{8}$/.test(x.p));
 }
 ALLOWED = normList(ALLOWED);
 async function loadAllowed(){
@@ -315,8 +329,12 @@ function normalizePhone(p){
 function getAuth(){
   try{ return JSON.parse(localStorage.getItem(AUTH_KEY)); }catch(e){ return null; }
 }
-function setAuth(phone){
-  try{ localStorage.setItem(AUTH_KEY, JSON.stringify({phone:phone, ts:Date.now()})); }catch(e){}
+function setAuth(phone, name){
+  try{ localStorage.setItem(AUTH_KEY, JSON.stringify({phone:phone, name:name||'', ts:Date.now()})); }catch(e){}
+}
+function findAllowed(phone){
+  const p = normalizePhone(phone);
+  return ALLOWED.find(x => x.p === p) || null;
 }
 function clearAuth(){ try{ localStorage.removeItem(AUTH_KEY);}catch(e){} }
 function isAuthed(){
@@ -334,20 +352,22 @@ async function doLogin(){
   if(!list.length){
     err.style.color='#b42318'; err.textContent='רשימת המספרים לא זמינה. נסו שוב או פנו למדריך.'; return;
   }
-  if(list.indexOf(phone) === -1){
+  const found = list.find(x => x.p === phone);
+  if(!found){
     err.style.color='#b42318'; err.textContent='מספר הטלפון אינו רשום. פנו למדריך.'; return;
   }
   err.style.display='none'; err.textContent='';
-  setAuth(phone);
+  setAuth(phone, found.name || '');
   showAppAfterLogin();
 }
 function showAppAfterLogin(){
   hide('login');
   const a=getAuth();
   const who = document.getElementById('who');
-  if(who && a) who.textContent = 'משתמש: ' + a.phone + ' · כניסה מאושרת';
+  if(who && a) who.textContent = 'משתמש: ' + (a.name ? (a.name + ' · ') : '') + a.phone + ' · כניסה מאושרת';
   show('menu');
   refreshResume();
+  updateUserWatermark();
 }
 function logout(){
   if(!confirm('לצאת מהחשבון במכשיר זה?')) return;
@@ -361,8 +381,10 @@ async function requireAuth(){
   if(a && a.phone){
     const list = await loadAllowed();
     const p = normalizePhone(a.phone);
-    if(!list.length || list.indexOf(p) === -1){ clearAuth(); }
+    const found = list.find(x => x.p === p);
+    if(!list.length || !found){ clearAuth(); }
     else {
+      if(found.name && !a.name){ setAuth(p, found.name); }
       const inp = document.getElementById('phoneInput');
       if(inp) inp.value = p;
       showAppAfterLogin(); return;
@@ -375,7 +397,10 @@ async function requireAuth(){
 function updateWatermark(){
   const a=getAuth();
   const wm=document.getElementById('wm');
-  if(wm) wm.textContent = a ? ('משתמש: '+a.phone) : '';
+  const label = a ? ('משתמש: ' + (a.name ? (a.name + ' · ') : '') + a.phone) : '';
+  if(wm) wm.textContent = label;
+  const wm2=document.getElementById('wm2');
+  if(wm2) wm2.textContent = label;
 }
 
 let questions = [];
