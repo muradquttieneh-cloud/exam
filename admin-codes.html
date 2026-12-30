@@ -53,12 +53,33 @@ th,td{padding:8px;border-bottom:1px solid #e6ecf2;text-align:right;font-size:14p
 </div>
 
 <div class="card">
-  <h2>حفظ مباشر على الموقع (GitHub)</h2>
-  <p class="muted">اختياري: ضع GitHub Token مرة واحدة ليعمل زر الحفظ المباشر. يُحفظ على جهازك فقط.</p>
+  <h2>שמירה לשרת (Supabase) — מומלץ</h2>
+  <p class="muted">הזן סיסמת מנהל פעם אחת. הכפתור שומר את הרשימה ישירות לשרת (בלי הורדה/העלאה).</p>
+  <label>סיסמת מנהל</label>
+  <input id="adminSecret" placeholder="סיסמת מנהל" type="password">
+  <button class="gray" onclick="saveAdminSecret()">שמור סיסמה במכשיר זה</button>
+  <div class="btns">
+    <button class="green" onclick="saveToServer()">שמירת רשימה לשרת</button>
+    <button class="gray" onclick="loadFromServer()">טעינת רשימה מהשרת</button>
+  </div>
+  <p class="muted" id="smsg"></p>
+</div>
+
+<div class="card">
+  <h2>יומן כניסות (מבקרים)</h2>
+  <p class="muted">מציג כניסות אחרונות למערכת (שם, טלפון, זמן, מכשיר).</p>
+  <button class="gray" onclick="loadVisits()">רענן יומן כניסות</button>
+  <p id="vstats" class="muted stat"></p>
+  <div id="visits" style="overflow:auto"></div>
+</div>
+
+<div class="card">
+  <h2>גיבוי GitHub (אופציונלי)</h2>
+  <p class="muted">לשימוש רק כגיבוי. השיטה המומלצת היא שמירה לשרת.</p>
   <label>GitHub Token</label>
   <input id="ghToken" placeholder="ghp_..." type="password">
-  <button class="gray" onclick="saveToken()">حفظ التوكن على هذا الجهاز</button>
-  <button class="green" onclick="saveToGitHub()">حفظ الأرقام على الموقع مباشرة</button>
+  <button class="gray" onclick="saveToken()">שמור טוקן במכשיר זה</button>
+  <button class="green" onclick="saveToGitHub()">שמירה ל-GitHub</button>
   <p class="muted" id="ghmsg"></p>
 </div>
 
@@ -78,6 +99,74 @@ const LINK_KEY='admin-exam-link-v1';
 const GH_TOKEN_KEY='admin-gh-token-v1';
 const GH_REPO='muradquttieneh-cloud/exam';
 const GH_FILE='allowed.json';
+const ADMIN_SECRET_KEY='admin-sb-secret-v1';
+const SUPABASE_URL='https://vmtygntomztttoswrsoh.supabase.co';
+const SUPABASE_KEY='sb_publishable_-YWRPuZ7zXUBInVSqOtIwQ_SO_tQejd';
+
+async function sbRpc(fn, body){
+  const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+    method:'POST',
+    headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},
+    body: JSON.stringify(body||{})
+  });
+  const text = await r.text();
+  let data=null; try{ data=JSON.parse(text);}catch(e){ data=text; }
+  if(!r.ok){ const msg=(data&&(data.message||data.error_description||data.hint))||text||('HTTP '+r.status); throw new Error(msg); }
+  return data;
+}
+function getAdminSecret(){ try{ return localStorage.getItem(ADMIN_SECRET_KEY)||document.getElementById('adminSecret').value.trim()||''; }catch(e){ return document.getElementById('adminSecret').value.trim(); } }
+function saveAdminSecret(){ const v=document.getElementById('adminSecret').value.trim(); if(!v){ document.getElementById('smsg').textContent='הזן סיסמה'; return; } try{ localStorage.setItem(ADMIN_SECRET_KEY,v);}catch(e){} document.getElementById('smsg').textContent='הסיסמה נשמרה במכשיר זה.'; }
+
+async function saveToServer(){
+  const msg=document.getElementById('smsg');
+  const secret=getAdminSecret();
+  if(!secret){ msg.textContent='הזן סיסמת מנהל קודם.'; return; }
+  msg.textContent='שומר לשרת...';
+  try{
+    const rows = INDEX.map(function(r){ return {p:r.p, name:r.name||''}; });
+    await sbRpc('admin_upsert_allowed', {p_secret: secret, p_rows: rows});
+    msg.textContent='נשמר לשרת בהצלחה ✅ ('+rows.length+' מספרים)';
+  }catch(e){ msg.textContent='שגיאה: '+((e&&e.message)?e.message:e); }
+}
+
+async function loadFromServer(){
+  const msg=document.getElementById('smsg');
+  const secret=getAdminSecret();
+  if(!secret){ msg.textContent='הזן סיסמת מנהל קודם.'; return; }
+  msg.textContent='טוען מהשרת...';
+  try{
+    const rows = await sbRpc('admin_get_allowed', {p_secret: secret});
+    const list = Array.isArray(rows)?rows:[];
+    INDEX = list.map(function(r){ return {p: normalizePhone(r.phone||r.p||''), name: String(r.name||'').trim()}; }).filter(function(r){ return /^05[0-9]{8}$/.test(r.p); });
+    saveIndex(); render();
+    msg.textContent='נטען מהשרת ✅ ('+INDEX.length+' מספרים)';
+  }catch(e){ msg.textContent='שגיאה: '+((e&&e.message)?e.message:e); }
+}
+
+function fmtDate(iso){ try{ const d=new Date(iso); return d.toLocaleString('he-IL'); }catch(e){ return iso||''; } }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+async function loadVisits(){
+  const msg=document.getElementById('vstats');
+  const secret=getAdminSecret();
+  if(!secret){ msg.textContent='הזן סיסמת מנהל קודם.'; return; }
+  msg.textContent='טוען...';
+  try{
+    const rows = await sbRpc('admin_list_visits', {p_secret: secret, p_limit: 500});
+    const list = Array.isArray(rows)?rows:[];
+    msg.textContent='סה"כ כניסות מוצגות: '+list.length;
+    const box=document.getElementById('visits');
+    if(!list.length){ box.innerHTML='<div class="muted">אין כניסות עדיין.</div>'; return; }
+    let h='<table style="width:100%;border-collapse:collapse;font-size:13px">';
+    h+='<thead><tr><th style="text-align:right;padding:6px;border-bottom:1px solid #e5eefc">זמן</th><th style="text-align:right;padding:6px;border-bottom:1px solid #e5eefc">שם</th><th style="text-align:right;padding:6px;border-bottom:1px solid #e5eefc">טלפון</th><th style="text-align:right;padding:6px;border-bottom:1px solid #e5eefc">מכשיר</th></tr></thead><tbody>';
+    list.forEach(function(v){
+      const ua = String(v.ua||'');
+      const shortUa = /iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'דפדפן';
+      h+='<tr><td style="padding:6px;border-bottom:1px solid #f0f4fb;white-space:nowrap">'+esc(fmtDate(v.created_at))+'</td><td style="padding:6px;border-bottom:1px solid #f0f4fb">'+esc(v.name||'-')+'</td><td style="padding:6px;border-bottom:1px solid #f0f4fb;direction:ltr;text-align:right">'+esc(v.phone||'')+'</td><td style="padding:6px;border-bottom:1px solid #f0f4fb">'+esc(shortUa)+'</td></tr>';
+    });
+    h+='</tbody></table>';
+    box.innerHTML=h;
+  }catch(e){ msg.textContent='שגיאה: '+((e&&e.message)?e.message:e); }
+}
 
 function normalizePhone(p){
   p=String(p||'').trim().replace(/[^0-9]/g,'');
@@ -238,6 +327,7 @@ async function saveToGitHub(){
   }
   document.getElementById('examLink').value=getLink();
   try{ const t=localStorage.getItem(GH_TOKEN_KEY); if(t) document.getElementById('ghToken').value=t; }catch(e){}
+  try{ const s=localStorage.getItem(ADMIN_SECRET_KEY); if(s) document.getElementById('adminSecret').value=s; }catch(e){}
   render();
 })();
 </script>
