@@ -633,6 +633,21 @@ function showResults(){
   $('score').textContent = 'ציון: '+correct+' / '+questions.length;
   $('reslist').innerHTML = rows;
 
+  // log result to server (best effort)
+  try {
+    const a = getAuth();
+    if (a && a.phone && mode && mode.type === 'section') {
+      const kind = (mode.section === 'safety') ? 's' : 'p';
+      sbRpc('log_exam_result', {
+        p_phone: a.phone,
+        p_kind: kind,
+        p_score: correct,
+        p_total: questions.length,
+        p_duration_seconds: Math.round(totalSeconds || 0)
+      }).catch(function(){});
+    }
+  } catch(e) {}
+
   // ====== زر مشاركة النتيجة كصورة (غير قابلة للتعديل) ======
   if (!$('whatsappShareBtn')) {
     const shareBtn = document.createElement('button');
