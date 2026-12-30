@@ -10,12 +10,720 @@
 html,body{height:100%}
 body{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
 header{background:var(--header);color:#fff;padding:14px 16px calc(14px + env(safe-area-inset-top));position:sticky;top:0;z-index:50}
-header h1{font-size:19px;margin:2px 0 4px}header .sub{font-size:12px;opacity:.85}main{max-width:680px;margin:0 auto;padding:14px}.card{background:rgba(255,255,255,0.88);border:1px solid #dbe3ec;border-radius:14px;padding:16px;box-shadow:0 2px 10px #182c470f;margin-bottom:14px}.menu-btn{display:block;width:100%;padding:16px;margin:10px 0;border:1px solid #b9c8d6;border-radius:12px;background:rgba(255,255,255,0.88);color:var(--text);font:inherit;font-size:17px;font-weight:700;cursor:pointer;text-align:right}.menu-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.menu-btn small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:4px}.cat-btn,.part-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:13px 14px;margin:6px 0;border:1px solid #dbe3ec;border-radius:10px;background:rgba(255,255,255,0.88);color:var(--text);font:inherit;font-weight:600;cursor:pointer}.cat-btn .n,.part-btn .n{font-size:12px;color:var(--muted);font-weight:400}.exam-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.exam-grid button{padding:14px 0;border:1px solid #b9c8d6;border-radius:10px;background:rgba(255,255,255,0.88);font:inherit;font-weight:700;cursor:pointer;color:var(--text)}.status{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}.status h2{font-size:16px;margin:0}.timer{font-weight:800;font-size:15px;color:var(--accent);background:#e8f2fb;border-radius:8px;padding:4px 10px;direction:ltr;min-width:64px;text-align:center}.timer.warn{background:#fdecea;color:var(--red)}.progress{height:8px;border-radius:20px;background:#dbe5ef;overflow:hidden;margin:8px 0 12px}.progress>span{display:block;height:100%;width:0;background:#15867c;transition:width .2s}.qmeta{font-size:12px;color:var(--muted);margin-bottom:4px}.qtext{font-size:17px;font-weight:600;margin:6px 0 12px;line-height:1.6}.qimgs{margin:8px 0 10px;display:flex;flex-direction:column;gap:8px}.qimgs img{max-width:100%;height:auto;border:1px solid #d5dde6;border-radius:8px;background:#fff}.opts{display:grid;gap:8px;margin:8px 0}.opt{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border:1.5px solid #b9c8d6;border-radius:10px;background:rgba(255,255,255,0.88);color:var(--text);font:inherit;text-align:right;cursor:pointer}.opt .letter{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid #b9c8d6;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}.opt.selected{background:var(--greenbg);border-color:var(--green)}.opt.selected .letter{background:var(--green);border-color:var(--green);color:#fff}.nav{display:flex;gap:10px;margin-top:14px}.nav button{flex:1;font:inherit;padding:13px 8px;border-radius:10px;background:rgba(255,255,255,0.88);border:1px solid #dbe3ec;color:var(--text);cursor:pointer;font-weight:700}.nav button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.nav button:disabled{opacity:.4}.clearans{width:100%;font:inherit;font-weight:700;padding:11px 8px;border-radius:10px;background:rgba(255,255,255,0.88);border:1.5px solid #f0c4c0;color:var(--bad);cursor:pointer;margin-top:2px}.clearans:disabled{opacity:.35;cursor:default}.side h2{font-size:15px;margin:0 0 10px}.numbers{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.numbers button{font-size:12px;padding:8px 2px;border:1px solid #e5eaf0;border-radius:6px;background:rgba(255,255,255,0.88);cursor:pointer;color:var(--text)}.numbers button.done{background:#d1f2e7;border-color:#65b9a0}.numbers button.current{outline:2px solid var(--accent)}.muted{color:var(--muted);font-size:13px;margin:8px 0}.btnblock{width:100%;padding:14px;border:none;border-radius:10px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}.btnblock.secondary{background:rgba(255,255,255,0.88);color:var(--text);border:1px solid #dbe3ec}.btnblock.danger{background:rgba(255,255,255,0.88);color:var(--bad);border:1px solid #f0c4c0}.summary{display:none}.summary h2{font-size:22px;margin:0 0 8px;text-align:center}.score{font-size:34px;font-weight:800;color:var(--accent);margin:8px 0;text-align:center}.reslist{margin:12px 0;border-top:1px solid #e5eaf0;padding:8px 0}.resrow{padding:12px 4px;border-bottom:1px solid #eef2f7;font-size:14px}.resrow .head{display:flex;justify-content:space-between;gap:8px;font-weight:700}.resrow .detail{font-size:13px;color:var(--muted);margin-top:4px}.resrow img{max-width:100%;height:auto;border:1px solid #dbe3ec;border-radius:8px;margin:6px 0;background:#fff}.ropts{display:grid;gap:6px;margin-top:8px}.ropt{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1.5px solid #e5eaf0;border-radius:9px;background:#fbfdff;font-size:14px}.ropt .rletter{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid #b9c8d6;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;background:#fff}.ropt .rtxt{flex:1}.ropt.right{background:var(--greenbg);border-color:var(--green);font-weight:700}.ropt.right .rletter{background:var(--green);border-color:var(--green);color:#fff}.ropt.wrong{background:#fdecea;border-color:var(--red);color:#7a1f1a}.ropt.wrong .rletter{background:var(--red);border-color:var(--red);color:#fff}.ropt .ryou{font-size:11px;font-weight:800;background:rgba(255,255,255,0.88);border:1px solid currentColor;border-radius:10px;padding:1px 7px;white-space:nowrap}.ropt .rmark{font-weight:900;font-size:16px}.ropt.right .rmark{color:var(--green)}.ropt.wrong .rmark{color:var(--red)}.ok{color:var(--ok)} .bad{color:var(--bad)}footer{text-align:center;color:var(--muted);font-size:11px;padding:16px}.hidden{display:none !important}@media (max-width:420px){.exam-grid{grid-template-columns:repeat(4,1fr)}}
+header h1{font-size:19px;margin:2px 0 4px}
+header .sub{font-size:12px;opacity:.85}
+main{max-width:680px;margin:0 auto;padding:14px}
+.card{background:rgba(255,255,255,0.88);border:1px solid #dbe3ec;border-radius:14px;padding:16px;box-shadow:0 2px 10px #182c470f;margin-bottom:14px}
+.menu-btn{display:block;width:100%;padding:16px;margin:10px 0;border:1px solid #b9c8d6;border-radius:12px;background:rgba(255,255,255,0.88);color:var(--text);font:inherit;font-size:17px;font-weight:700;cursor:pointer;text-align:right}
+.menu-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.menu-btn small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:4px}
+.cat-btn,.part-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:13px 14px;margin:6px 0;border:1px solid #dbe3ec;border-radius:10px;background:rgba(255,255,255,0.88);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.cat-btn .n,.part-btn .n{font-size:12px;color:var(--muted);font-weight:400}
+.exam-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.exam-grid button{padding:14px 0;border:1px solid #b9c8d6;border-radius:10px;background:rgba(255,255,255,0.88);font:inherit;font-weight:700;cursor:pointer;color:var(--text)}
+.status{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.status h2{font-size:16px;margin:0}
+.timer{font-weight:800;font-size:15px;color:var(--accent);background:#e8f2fb;border-radius:8px;padding:4px 10px;direction:ltr;min-width:64px;text-align:center}
+.timer.warn{background:#fdecea;color:var(--red)}
+.progress{height:8px;border-radius:20px;background:#dbe5ef;overflow:hidden;margin:8px 0 12px}
+.progress>span{display:block;height:100%;width:0;background:#15867c;transition:width .2s}
+.qmeta{font-size:12px;color:var(--muted);margin-bottom:4px}
+.qtext{font-size:17px;font-weight:600;margin:6px 0 12px;line-height:1.6}
+.qimgs{margin:8px 0 10px;display:flex;flex-direction:column;gap:8px}
+.qimgs img{max-width:100%;height:auto;border:1px solid #d5dde6;border-radius:8px;background:#fff}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border:1.5px solid #b9c8d6;border-radius:10px;background:rgba(255,255,255,0.88);color:var(--text);font:inherit;text-align:right;cursor:pointer}
+.opt .letter{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid #b9c8d6;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.opt.selected{background:var(--greenbg);border-color:var(--green)}
+.opt.selected .letter{background:var(--green);border-color:var(--green);color:#fff}
+.nav{display:flex;gap:10px;margin-top:14px}
+.nav button{flex:1;font:inherit;padding:13px 8px;border-radius:10px;background:rgba(255,255,255,0.88);border:1px solid #dbe3ec;color:var(--text);cursor:pointer;font-weight:700}
+.nav button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.nav button:disabled{opacity:.4}
+.clearans{width:100%;font:inherit;font-weight:700;padding:11px 8px;border-radius:10px;background:rgba(255,255,255,0.88);border:1.5px solid #f0c4c0;color:var(--bad);cursor:pointer;margin-top:2px}
+.clearans:disabled{opacity:.35;cursor:default}
+.side h2{font-size:15px;margin:0 0 10px}
+.numbers{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.numbers button{font-size:12px;padding:8px 2px;border:1px solid #e5eaf0;border-radius:6px;background:rgba(255,255,255,0.88);cursor:pointer;color:var(--text)}
+.numbers button.done{background:#d1f2e7;border-color:#65b9a0}
+.numbers button.current{outline:2px solid var(--accent)}
+.muted{color:var(--muted);font-size:13px;margin:8px 0}
+.btnblock{width:100%;padding:14px;border:none;border-radius:10px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.btnblock.secondary{background:rgba(255,255,255,0.88);color:var(--text);border:1px solid #dbe3ec}
+.btnblock.danger{background:rgba(255,255,255,0.88);color:var(--bad);border:1px solid #f0c4c0}
+.summary{display:none}
+.summary h2{font-size:22px;margin:0 0 8px;text-align:center}
+.score{font-size:34px;font-weight:800;color:var(--accent);margin:8px 0;text-align:center}
+.reslist{margin:12px 0;border-top:1px solid #e5eaf0;padding:8px 0}
+.resrow{padding:12px 4px;border-bottom:1px solid #eef2f7;font-size:14px}
+.resrow .head{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.resrow .detail{font-size:13px;color:var(--muted);margin-top:4px}
+.resrow img{max-width:100%;height:auto;border:1px solid #dbe3ec;border-radius:8px;margin:6px 0;background:#fff}
+.ropts{display:grid;gap:6px;margin-top:8px}
+.ropt{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1.5px solid #e5eaf0;border-radius:9px;background:#fbfdff;font-size:14px}
+.ropt .rletter{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid #b9c8d6;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;background:#fff}
+.ropt .rtxt{flex:1}
+.ropt.right{background:var(--greenbg);border-color:var(--green);font-weight:700}
+.ropt.right .rletter{background:var(--green);border-color:var(--green);color:#fff}
+.ropt.wrong{background:#fdecea;border-color:var(--red);color:#7a1f1a}
+.ropt.wrong .rletter{background:var(--red);border-color:var(--red);color:#fff}
+.ropt .ryou{font-size:11px;font-weight:800;background:rgba(255,255,255,0.88);border:1px solid currentColor;border-radius:10px;padding:1px 7px;white-space:nowrap}
+.ropt .rmark{font-weight:900;font-size:16px}
+.ropt.right .rmark{color:var(--green)}
+.ropt.wrong .rmark{color:var(--red)}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:16px}
+.hidden{display:none !important}
+@media (max-width:420px){.exam-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
-<!-- dynamic watermark and body inserted later by js -->
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  if(document.getElementById('watermark-multi')) return;
+  const line = "קוטינה מראד    קוטינה מראד    קוטינה מראד    קוטינה מראד    קוטינה מראד    קוטינה מראד
+";
+  let lines = '';
+  for(let i=0;i<11;i++) lines += line;
+  const div = document.createElement('div');
+  div.className = 'watertext';
+  div.id = 'watermark-multi';
+  div.textContent = lines;
+  document.body.appendChild(div);
+});
+</script>
+<style id="watermark-style">
+body {
+  position: relative;
+}
+body.watermark-bg {
+  /* PNG base64 created dynamically by JS for max compatibility */
+  background-repeat: repeat;
+  background-position: 0 0;
+  background-size: 530px 110px;
+  z-index: 1;
+}
+</style>
+<script>
+function buildWatermark(text){
+  const canvas = document.createElement('canvas');
+  canvas.width = 700; canvas.height = 140;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.globalAlpha = 0.085;
+  ctx.font = 'bold 34px "Noto Sans Hebrew", Arial, Segoe UI, Tahoma, sans-serif';
+  ctx.fillStyle = '#142d48';
+  ctx.textBaseline = 'middle';
+  ctx.save();
+  ctx.translate(20,70);
+  ctx.rotate(-0.22);
+  ctx.fillText(text, 0, 0);
+  ctx.restore();
+  return 'url(' + canvas.toDataURL('image/png') + ')';
+}
+function applyWatermark(text){
+  const dataUrl = buildWatermark(text);
+  document.body.style.backgroundImage = dataUrl;
+  document.body.classList.add('watermark-bg');
+  let style = document.getElementById('watermark-dynamic-style');
+  if(!style){ style = document.createElement('style'); style.id='watermark-dynamic-style'; document.head.appendChild(style); }
+  style.textContent = '.card, .menu-btn, .opt, .exam-grid button, .cat-btn, .part-btn, .resrow, .side, .numbers button { background-image: ' + dataUrl + ' !important; background-repeat: repeat !important; background-size: 700px 140px !important; }'
+    + '.card{background-color:rgba(255,255,255,0.82) !important;}'
+    + '.opt, .exam-grid button, .cat-btn, .part-btn, .resrow, .numbers button { background-color:rgba(255,255,255,0.82) !important; }'
+    + '.menu-btn{background-color:rgba(255,255,255,0.90) !important;}'
+    + '.menu-btn.primary{background-color:rgba(23,105,170,0.88) !important; color:#fff;}'
+    + '.menu-btn[style*="background:#0a7a52"]{background-color:rgba(10,122,82,0.88) !important; color:#fff !important;}';
+}
+function updateUserWatermark(){
+  // العلامة المائية ثابتة باسم المالك فقط
+  applyWatermark('קוטינה מראד   קוטינה מראד   קוטינה מראד');
+}
+document.addEventListener('DOMContentLoaded', function(){
+  updateUserWatermark();
+});
+</script>
+
 </head>
 <body>
-<!-- ... --!>
-<script src="/tmp/opencode/exam-supabase.html"></script>
+<header>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+    <div>
+      <h1>מבחן נייד – ניהול הבנייה</h1>
+      <div class="sub">מבחנים לפי סוג · 50 שאלות · 90 דקות · בחירה אקראית בכל ניסיון</div>
+    </div>
+    <div id="headerUser" style="font-size:12px;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:8px;white-space:nowrap;display:none"></div>
+  </div>
+</header>
+<main>
+
+<div id="login" class="card">
+  <h2 style="margin-bottom:6px">כניסה למבחן</h2>
+  <p class="muted">הזינו מספר טלפון לכניסה.</p>
+  <label style="display:block;margin:10px 0 6px;font-weight:700">מספר טלפון</label>
+  <input id="phoneInput" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" style="width:100%;padding:14px;border:1px solid #b9c8d6;border-radius:10px;font:inherit;font-size:16px;background:rgba(255,255,255,0.88);color:var(--text)">
+  <button class="btnblock" style="margin-top:14px" onclick="doLogin()">כניסה</button>
+  <p id="loginErr" class="muted" style="color:#b42318;margin-top:10px;display:none"></p>
+</div>
+
+<div id="menu" class="card hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+    <h2 style="margin:0">ברוכים הבאים</h2>
+    <button onclick="logout()" style="background:rgba(255,255,255,0.88);border:1px solid #dbe3ec;border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer;color:var(--muted)">יציאה</button>
+  </div>
+  <p class="muted" id="who" style="margin-bottom:4px"></p>
+  <p class="muted">בחרו סוג מבחן:</p>
+  <button class="menu-btn primary" onclick="startSectionExam('safety')">מבחן בטיחות
+    <small>50 שאלות אקראיות מתוך 595 שאלות · 90 דקות · משתנה בכל פעם</small></button>
+  <button class="menu-btn" style="background:#0a7a52;color:#fff;border-color:#0a7a52" onclick="startSectionExam('prof')">מבחן מקצועי
+    <small>50 שאלות אקראיות מתוך 732 שאלות · 90 דקות · משתנה בכל פעם</small></button>
+  <button id="resumeBtn" class="menu-btn hidden" onclick="resumeExam()">המשך מבחן קודם
+    <small>ההתקדמות נשמרה במכשיר</small></button>
+  <p class="muted">השאלות נבחרות באקראי בכל פעם. מספר השאלה הוא המספר המקורי במאגר לצורך חזרה למקורות.</p>
+</div>
+
+<div id="exams" class="card hidden">
+  <h2 id="sectionTitle" style="margin-bottom:6px">בחרו מבחן</h2>
+  <p class="muted" id="sectionSub"></p>
+  <div id="examgrid" class="exam-grid"></div>
+  <button class="btnblock secondary" onclick="goMenu()">חזרה לתפריט</button>
+</div>
+
+<div id="cats" class="card hidden">
+  <h2 style="margin-bottom:10px">בחרו קטגוריה</h2>
+  <div id="catlist"></div>
+  <button class="btnblock secondary" onclick="goMenu()">חזרה לתפריט</button>
+</div>
+
+<div id="parts" class="card hidden">
+  <h2 id="partsTitle" style="margin-bottom:6px">בחרו חלק</h2>
+  <p class="muted" id="partsSub"></p>
+  <div id="partlist"></div>
+  <button class="btnblock secondary" onclick="showCategories()">חזרה לקטגוריות</button>
+</div>
+
+<div id="exam" class="card hidden">
+  <div class="status">
+    <h2 id="position">שאלה 1 מתוך 50</h2>
+    <span id="timer" class="timer">90:00</span>
+  </div>
+  <div id="wm" style="font-size:12px;margin:-2px 0 6px;color:#1769aa;font-weight:700"></div>
+  <div class="progress"><span id="bar"></span></div>
+  <div id="qmeta" class="qmeta"></div>
+  <div id="qtext" class="qtext"></div>
+  <div id="qimgs" class="qimgs"></div>
+  <div id="opts" class="opts"></div>
+  <button id="clearAns" type="button" class="clearans" onclick="clearAnswer()" disabled>מחיקת תשובה</button>
+  <div class="nav">
+    <button id="prev" disabled>הקודמת</button>
+    <button id="next" class="primary">הבאה</button>
+  </div>
+  <div class="status" style="margin-top:10px">
+    <span id="count" class="muted">0 נענו</span>
+  </div>
+</div>
+
+<div id="side" class="card side hidden">
+  <h2>ניווט בשאלון</h2>
+  <div id="numbers" class="numbers"></div>
+  <p class="muted">ירוק – נענתה · מסגרת כחולה – שאלה נוכחית</p>
+  <button class="btnblock danger" onclick="endExam()">סיום המבחן</button>
+</div>
+
+<div id="summary" class="card summary">
+  <div style="display:flex;justify-content:flex-start;margin-bottom:8px">
+    <button onclick="goMenu()" style="background:#fff;border:1px solid #dbe3ec;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;color:#1769aa;font-weight:700">חזרה לתפריט</button>
+  </div>
+  <h2>סיכום המבחן</h2>
+  <p id="wm2" style="text-align:center;font-size:13px;color:#1769aa;font-weight:700"></p>
+  <p class="muted" id="result" style="text-align:center"></p>
+  <p class="score" id="score"></p>
+  <div class="reslist" id="reslist"></div>
+  <button class="btnblock" onclick="restart()">התחל מחדש</button>
+  <button class="btnblock secondary" onclick="goMenu()">חזרה לתפריט</button>
+</div>
+
+</main>
+<footer>אתר זה לשימוש בלעדי של קוטינה מראד · כל הזכויות שמורות</footer>
+
+<script type="application/json" id="examdata">{"bank": [], "cats": [], "exams": [], "catParts": [], "meta": {"perExam": 50, "totalMinutes": 90, "total": 0}}</script>
+<script type="application/json" id="alloweddata">[]</script>
+<script>
+let DATA;
+try {
+  DATA = JSON.parse(document.getElementById('examdata').textContent);
+} catch(e) {
+  document.body.innerHTML = '<div style="padding:20px;font:16px sans-serif;direction:rtl;color:#b00">שגיאה בטעינת נתוני המבחן. נסו לפתוח מחדש או להשתמש ב-Chrome.<br><br><small>'+String(e)+'</small></div>';
+  throw e;
+};
+const BANK = DATA.bank;
+const CATS = DATA.cats;
+const FIXED = DATA.exams;
+const CAT_PARTS = DATA.catParts;
+const META = DATA.meta;
+const LETTERS = ['א','ב','ג','ד'];
+const TOTAL_EXAM_SECONDS = (META.totalMinutes || 90) * 60;
+const KEY = 'exam-app-v6-sections-90';
+const AUTH_KEY = 'exam-auth-v1';
+const ALLOWED_CACHE_KEY = 'exam-allowed-v1';
+const SUPABASE_URL = 'https://vmtygntomztttoswrsoh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_-YWRPuZ7zXUBInVSqOtIwQ_SO_tQejd';
+
+async function sbRpc(fn, body){
+  const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_KEY
+    },
+    body: JSON.stringify(body || {})
+  });
+  const text = await r.text();
+  let data = null;
+  try{ data = JSON.parse(text); }catch(e){ data = text; }
+  if(!r.ok){
+    const msg = (data && (data.message || data.error_description || data.hint)) || text || ('HTTP '+r.status);
+    throw new Error(msg);
+  }
+  return data;
+}
+
+// מטא-מידע בלבד (השאלות נטענות מהשרת)
+const SECTIONS = {
+  safety: { name: 'בטיחות', short: 'בטיחות', count: 12, perExam: 50 },
+  prof:   { name: 'מקצועי', short: 'מקצועי',  count: 15, perExam: 50 }
+};
+
+/* רשימת מספרי הטלפון המורשים (נטענת מ-allowed.json או מהרשימה המוטמעת) */
+let ALLOWED = [];
+try { ALLOWED = JSON.parse(document.getElementById('alloweddata').textContent || '[]'); } catch(e) { ALLOWED = []; }
+let allowedReady = false;
+function onePhone(x){
+  let name = '';
+  if(x && typeof x === 'object'){ name = x.name || x.n || ''; x = x.p || x.phone || x.number || ''; }
+  return {p: normalizePhone(x), name: String(name||'').trim()};
+}
+function normList(v){
+  return (Array.isArray(v) ? v : []).map(onePhone).filter(x => /^05[0-9]{8}$/.test(x.p));
+}
+ALLOWED = normList(ALLOWED);
+async function loadAllowed(){
+  if(allowedReady) return ALLOWED;
+  let list = null;
+  try{
+    const r = await fetch('allowed.json?ts=' + Date.now(), {cache:'no-store'});
+    if(r.ok){
+      const j = await r.json();
+      list = normList(Array.isArray(j) ? j : (j.allowed || j.numbers || []));
+    }
+  }catch(e){}
+  if(list){
+    ALLOWED = list;
+    try{ localStorage.setItem(ALLOWED_CACHE_KEY, JSON.stringify(list)); }catch(e){}
+  } else {
+    try{
+      const c = JSON.parse(localStorage.getItem(ALLOWED_CACHE_KEY));
+      if(Array.isArray(c)) ALLOWED = normList(c);
+    }catch(e){}
+    if(!ALLOWED.length) ALLOWED = normList(ALLOWED);
+  }
+  allowedReady = true;
+  return ALLOWED;
+}
+function normalizePhone(p){
+  p = String(p||'').trim().replace(/[^0-9]/g,'');
+  if(p.startsWith('00972')) p = '0' + p.slice(5);
+  else if(p.startsWith('972')) p = '0' + p.slice(3);
+  if(/^5[0-9]{8}$/.test(p)) p = '0' + p; // 5xxxxxxxx -> 05xxxxxxxx
+  return p;
+}
+function getAuth(){
+  try{ return JSON.parse(localStorage.getItem(AUTH_KEY)); }catch(e){ return null; }
+}
+function setAuth(phone, name){
+  try{ localStorage.setItem(AUTH_KEY, JSON.stringify({phone:phone, name:name||'', ts:Date.now()})); }catch(e){}
+}
+function findAllowed(phone){
+  const p = normalizePhone(phone);
+  return ALLOWED.find(x => x.p === p) || null;
+}
+function clearAuth(){ try{ localStorage.removeItem(AUTH_KEY);}catch(e){} }
+function isAuthed(){
+  const a=getAuth(); if(!a||!a.phone) return false;
+  return true; // code is checked on login; session stays on this device
+}
+async function doLogin(){
+  const phone = normalizePhone(document.getElementById('phoneInput').value);
+  const err = document.getElementById('loginErr');
+  if(!/^05[0-9]{8}$/.test(phone)){
+    err.style.display='block'; err.style.color='#b42318'; err.textContent='מספר טלפון לא תקין (לדוגמה: 05XXXXXXXX)'; return;
+  }
+  err.style.display='block'; err.style.color='#536779'; err.textContent='בודק את המספר...';
+  try{
+    const rows = await sbRpc('check_allowed', {p_phone: phone});
+    const found = Array.isArray(rows) && rows[0] ? rows[0] : null;
+    if(!found){
+      err.style.color='#b42318'; err.textContent='מספר הטלפון אינו רשום. פנו למדריך.'; return;
+    }
+    // log visit (best effort)
+    try{ await sbRpc('log_visit', {p_phone: phone, p_ua: navigator.userAgent || ''}); }catch(e){}
+    err.style.display='none'; err.textContent='';
+    setAuth(phone, found.name || '');
+    showAppAfterLogin();
+  }catch(e){
+    err.style.color='#b42318';
+    err.textContent='שגיאה בחיבור. נסו שוב. ' + ((e&&e.message)?e.message:'');
+  }
+}
+function showAppAfterLogin(){
+  hide('login');
+  const a=getAuth();
+  const who = document.getElementById('who');
+  if(who && a) who.textContent = 'משתמש: ' + (a.name ? (a.name + ' · ') : '') + a.phone + ' · כניסה מאושרת';
+  show('menu');
+  refreshResume();
+  updateUserWatermark();
+}
+function logout(){
+  if(!confirm('לצאת מהחשבון במכשיר זה?')) return;
+  clearAuth();
+  if(tick) clearInterval(tick);
+  hide('exam'); hide('side'); hide('summary'); hide('cats'); hide('exams'); hide('parts'); hide('menu');
+  show('login');
+}
+async function requireAuth(){
+  const a = getAuth();
+  if(a && a.phone){
+    const inp = document.getElementById('phoneInput');
+    if(inp) inp.value = a.phone;
+    showAppAfterLogin(); return;
+  }
+  show('login'); hide('menu');
+}
+function updateWatermark(){
+  const a=getAuth();
+  const wm=document.getElementById('wm');
+  const label = a ? ('משתמש: ' + (a.name ? (a.name + ' · ') : '') + a.phone) : '';
+  if(wm) wm.textContent = label;
+  const wm2=document.getElementById('wm2');
+  if(wm2) wm2.textContent = label;
+  const hu=document.getElementById('headerUser');
+  if(hu){ if(a){ hu.style.display='block'; hu.textContent = (a.name ? (a.name + ' | ') : '') + a.phone; } else { hu.style.display='none'; hu.textContent=''; } }
+}
+
+let questions = [];
+let answers = [];
+let pos = 0;
+let totalSeconds = 0;
+let remaining = TOTAL_EXAM_SECONDS;
+let tick = null;
+let finished = false;
+let mode = null; // {type:'section',section,n} | {type:'fixed',n} | {type:'random'} | {type:'cat',id,name,part,totalParts}
+let currentSection = null;
+
+function $(id){ return document.getElementById(id); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t;} return a; }
+function fmt(s){ s=Math.max(0,Math.round(s)); const m=Math.floor(s/60), x=s%60; return m+':'+(x<10?'0':'')+x; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function show(id){ const el=$(id); el.classList.remove('hidden'); if(id==='summary') el.style.display='block'; }
+function hide(id){ const el=$(id); el.classList.add('hidden'); if(id==='summary') el.style.display='none'; }
+function catName(id){ const c=CATS.find(x=>x.id===id); return c?c.name:''; }
+
+function startExam(qList, m){
+  if(!isAuthed()){ requireAuth(); return; }
+  mode = m;
+  questions = qList.slice();
+  answers = questions.map(()=>null);
+  pos = 0; finished = false; totalSeconds = 0; remaining = TOTAL_EXAM_SECONDS;
+  hide('menu'); hide('cats'); hide('exams'); hide('parts'); hide('summary');
+  show('exam'); show('side');
+  render(); startTimer(); save();
+}
+
+async function startSectionExam(sectionKey, n){
+  const sec = SECTIONS[sectionKey];
+  if(!sec) return;
+  const a = getAuth();
+  if(!a || !a.phone){ requireAuth(); return; }
+  const btnLabel = sec.short;
+  try{
+    // show loading
+    show('menu');
+    const menu = $('menu');
+    const old = menu.style.opacity;
+    menu.style.opacity = '0.6';
+    const kind = sectionKey === 'safety' ? 's' : 'p';
+    const rows = await sbRpc('get_random_questions', {p_phone: a.phone, p_kind: kind, p_limit: 50});
+    menu.style.opacity = old;
+    if(!Array.isArray(rows) || !rows.length) throw new Error('לא נמצאו שאלות');
+    const picked = rows.map(q => ({
+      c: q.c,
+      g: q.g,
+      t: q.t,
+      o: q.o,
+      a: q.a,
+      img: q.img || undefined,
+      orig: q.orig || q.id
+    }));
+    startExam(picked, {type:'section', section: sectionKey, n: n || 1});
+  }catch(e){
+    alert('שגיאה בטעינת המבחן: ' + ((e&&e.message)?e.message:e));
+    const menu = $('menu'); if(menu) menu.style.opacity = '1';
+  }
+}
+
+function showSection(sectionKey){
+  const sec = SECTIONS[sectionKey];
+  if(!sec) return;
+  currentSection = sectionKey;
+  hide('menu'); hide('cats'); hide('parts'); show('exams');
+  $('sectionTitle').textContent = sec.name + ' – בחירת מבחן';
+  $('sectionSub').textContent = 'מספר שאלות במאגר: ' + sec.pool.length + ' · כל ניסיון 50 שאלות אקראיות · 90 דקות. (מספר השאלה הוא המספר המקורי במאגר)';
+  const grid = $('examgrid');
+  grid.innerHTML = '';
+  for(let i=1;i<=sec.count;i++){
+    const b=document.createElement('button');
+    b.textContent = i;
+    b.title = 'امتحان ' + i;
+    b.onclick = ()=>startSectionExam(sectionKey, i);
+    grid.appendChild(b);
+  }
+}
+
+function startFixedExam(n){
+  const ids = FIXED[n-1];
+  startExam(ids.map(i=>Object.assign({}, BANK[i], {orig:i+1})), {type:'fixed', n:n});
+}
+function startRandomExam(){
+  const pool = BANK.map((q,i)=>Object.assign({}, q, {orig:i+1}));
+  shuffle(pool);
+  startExam(pool.slice(0, META.perExam), {type:'random'});
+}
+function startCategoryPart(cid, name, partIndex){
+  const parts = CAT_PARTS[cid] || [];
+  const ids = parts[partIndex] || [];
+  const qList = ids.map(i=>BANK[i]);
+  startExam(qList, {type:'cat', id:cid, name:name, part:partIndex+1, totalParts:parts.length});
+}
+
+function showExams(){ if(currentSection) showSection(currentSection); else showSection('safety'); }
+function showCategories(){ hide('menu'); hide('exams'); hide('parts'); show('cats'); }
+function showParts(cid){
+  const cat = CATS.find(c=>c.id===cid); if(!cat) return;
+  const parts = CAT_PARTS[cid] || [];
+  hide('cats'); show('parts');
+  $('partsTitle').textContent = cat.name + ' – בחירת חלק';
+  $('partsSub').textContent = 'הקטגוריה חולקה ל-' + parts.length + ' חלקים (כ־50 שאלות כל אחד). בחרו חלק:';
+  const list = $('partlist'); list.innerHTML='';
+  parts.forEach((ids, idx)=>{
+    const b=document.createElement('button'); b.className='part-btn';
+    b.innerHTML = '<span>חלק '+(idx+1)+' / '+parts.length+'</span><span class="n">'+ids.length+' שאלות</span>';
+    b.onclick = ()=>startCategoryPart(cid, cat.name, idx);
+    list.appendChild(b);
+  });
+}
+
+function startTimer(){ if(tick) clearInterval(tick); tick=setInterval(onTick,1000); updateTimer(); }
+function onTick(){
+  totalSeconds++; remaining--;
+  if(remaining <= 0){ remaining = 0; updateTimer(); endExam(true); return; }
+  updateTimer();
+  if(totalSeconds % 10 === 0) save();
+}
+function updateTimer(){
+  const el=$('timer'); el.textContent = fmt(remaining);
+  el.classList.toggle('warn', remaining <= 300);
+}
+
+function render(){
+  updateWatermark();
+  const q = questions[pos];
+  let label = '';
+  if(mode && mode.type==='section'){
+    const sec = SECTIONS[mode.section];
+    label = (sec ? sec.short : '') + ' · ';
+  } else if(mode && mode.type==='fixed') label = 'מבחן '+mode.n+' · ';
+  else if(mode && mode.type==='cat') label = mode.name + ' · חלק '+mode.part+'/'+mode.totalParts+' · ';
+  else if(mode && mode.type==='random') label = 'אקראי · ';
+  $('position').textContent = label + 'שאלה ' + (pos+1) + ' מתוך ' + questions.length;
+  const origTxt = (q.orig ? (' · מס׳ שאלה במאגר: ' + q.orig) : '');
+  $('qmeta').textContent = (q.g==='s' ? 'בטיחות' : 'מקצועי') + ' · ' + catName(q.c) + origTxt + (q.img && q.img.length ? ' · כולל תמונה' : '');
+  $('qtext').textContent = (q.orig ? ('['+q.orig+'] ') : '') + q.t;
+  const imgs = $('qimgs'); imgs.innerHTML='';
+  if(q.img && q.img.length){
+    q.img.forEach(src=>{
+      const im=document.createElement('img'); im.src=src; im.alt='תרשים לשאלה'; im.loading='lazy'; imgs.appendChild(im);
+    });
+  }
+  const opts = $('opts'); opts.innerHTML='';
+  LETTERS.forEach(letter=>{
+    const text=q.o[letter]; if(!text) return;
+    const b=document.createElement('button');
+    b.className='opt' + (answers[pos]===letter ? ' selected' : '');
+    b.dataset.letter=letter;
+    const l=document.createElement('span'); l.className='letter'; l.textContent=letter;
+    const t=document.createElement('span'); t.className='txt'; t.textContent=text;
+    b.appendChild(l); b.appendChild(t);
+    b.onclick=()=>selectAnswer(letter);
+    opts.appendChild(b);
+  });
+  $('prev').disabled = pos===0;
+  $('clearAns').disabled = !answers[pos];
+  $('next').textContent = pos===questions.length-1 ? 'סיום המבחן' : 'הבאה';
+  $('count').textContent = answers.filter(a=>a).length + ' נענו מתוך ' + questions.length;
+  $('bar').style.width = ((pos+1)/questions.length*100) + '%';
+  const nums=$('numbers'); nums.innerHTML='';
+  questions.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.textContent=i+1;
+    b.className=(answers[i]?'done ':'')+(i===pos?'current':'');
+    b.onclick=()=>go(i);
+    nums.appendChild(b);
+  });
+}
+
+function selectAnswer(letter){ answers[pos]=letter; render(); save(); }
+function clearAnswer(){ if(!answers[pos]) return; answers[pos]=null; render(); save(); }
+function go(i){ if(i<0||i>=questions.length) return; pos=i; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+$('prev').onclick=()=>go(pos-1);
+$('next').onclick=()=>{ if(pos===questions.length-1) endExam(); else go(pos+1); };
+
+function endExam(auto){
+  if(finished) return;
+  if(!auto){
+    const unanswered = answers.filter(a=>!a).length;
+    if(unanswered>0 && !confirm('יש '+unanswered+' שאלות שלא נענו. לסיים את המבחן?')) return;
+  }
+  finished=true; if(tick) clearInterval(tick);
+  hide('exam'); hide('side'); show('summary'); showResults();
+  try{ localStorage.removeItem(KEY);}catch(e){}
+  window.scrollTo(0,0);
+}
+
+function showResults(){
+  const a=getAuth(); const wm2=document.getElementById('wm2'); if(wm2) wm2.textContent = a ? ('משתמש: '+a.phone) : '';
+  let correct=0, profC=0, profT=0, safeC=0, safeT=0;
+  const rows = questions.map((q,i)=>{
+    const sel=answers[i]; const right=q.a; const isOk=sel===right;
+    if(q.g==='p'){profT++; if(isOk) profC++;} else {safeT++; if(isOk) safeC++;}
+    if(isOk) correct++;
+    const optsHtml = LETTERS.map(letter=>{
+      const txt=q.o[letter]; if(!txt) return '';
+      const isRight = letter===right;
+      const isMine = sel===letter;
+      const cls = isRight ? ' right' : (isMine ? ' wrong' : '');
+      const mark = isRight ? '<span class="rmark">✓</span>' : (isMine ? '<span class="rmark">✗</span>' : '');
+      const you = isMine ? '<span class="ryou">תשובתך</span>' : '';
+      return '<div class="ropt'+cls+'"><span class="rletter">'+letter+'</span><span class="rtxt">'+esc(txt)+'</span>'+you+mark+'</div>';
+    }).join('');
+    const imgsHtml = (q.img && q.img.length) ? '<div class="qimgs">'+q.img.map(src=>'<img src="'+src+'" alt="תרשים לשאלה" loading="lazy">').join('')+'</div>' : '';
+    const origLabel = q.orig ? (' <span style="color:#1769aa;font-weight:700">[מס׳ '+q.orig+']</span>') : '';
+    return '<div class="resrow">'+
+      '<div class="head"><span>'+(i+1)+'. '+origLabel+' '+esc(q.t)+'</span>'+
+      '<span class="'+(isOk?'ok':'bad')+'">'+(isOk?'✓ נכונה':(sel?'✗ שגויה':'– לא נענתה'))+'</span></div>'+
+      imgsHtml+
+      '<div class="detail">'+(q.g==='s'?'בטיחות':'מקצועי')+(q.orig ? (' · מס׳ במאגר: '+q.orig) : '')+(sel?'':' · לא נענתה')+'</div>'+
+      '<div class="ropts">'+optsHtml+'</div>'+
+      '</div>';
+  }).join('');
+  $('result').textContent = 'ענית על '+answers.filter(a=>a).length+' מתוך '+questions.length+' שאלות · זמן: '+fmt(totalSeconds)+
+    ' · מקצועי: '+profC+'/'+profT+' · בטיחות: '+safeC+'/'+safeT;
+  $('score').textContent = 'ציון: '+correct+' / '+questions.length;
+  $('reslist').innerHTML = rows;
+
+  // ====== زر مشاركة النتيجة عبر واتساب ======
+  if (!$('whatsappShareBtn')) {
+    const shareBtn = document.createElement('button');
+    shareBtn.textContent = 'שתף תוצאה ב-WhatsApp';
+    shareBtn.id = 'whatsappShareBtn';
+    shareBtn.className = 'btnblock';
+    shareBtn.style.background = '#25d366';
+    shareBtn.style.color = '#fff';
+    shareBtn.style.fontWeight = '700';
+    shareBtn.style.margin = '18px 0 0 0';
+    shareBtn.style.display = 'block';
+    shareBtn.style.border = 'none';
+    shareBtn.style.borderRadius = '8px';
+    shareBtn.onclick = function(){
+      try {
+        const a = getAuth();
+        let kindName = '';
+        if(mode && mode.section){
+          kindName = SECTIONS[mode.section]?.name || '';
+        } else {
+          kindName = mode && mode.type==='section' ? '' : '';
+        }
+        const name = a && a.name ? a.name : '';
+        const phone = a && a.phone ? a.phone : '';
+        const scoreStr = correct + ' מתוך ' + questions.length;
+        let minutes = Math.floor(totalSeconds / 60);
+        let seconds = totalSeconds % 60;
+        let timeStr = minutes+' דקות' + (seconds>0?(' '+seconds+' שניות'):'');
+        let msg = 'תוצאה במבחן '+kindName+':%0A';
+        if(name) msg += 'שם: '+name+'%0A';
+        if(phone) msg += 'נייד: '+phone+'%0A';
+        msg += 'ציון: '+scoreStr+'%0A';
+        msg += 'משך: '+timeStr+'%0A';
+        msg += '%0Ahttps://muradquttieneh-cloud.github.io/exam/';
+        const waUrl = 'https://wa.me/?text=' + encodeURIComponent(msg.replace(/%0A/g,"\n"));
+        window.open(waUrl, '_blank');
+      } catch(e) { alert('שגיאת שיתוף: '+e); }
+    };
+    $('summary').appendChild(shareBtn);
+  }
+}
+
+function restart(){
+  if(!confirm('להתחיל מחדש? התשובות יימחקו.')) return;
+  if(mode && mode.type==='section') startSectionExam(mode.section, mode.n);
+  else if(mode && mode.type==='fixed') startFixedExam(mode.n);
+  else if(mode && mode.type==='cat') startCategoryPart(mode.id, mode.name, (mode.part||1)-1);
+  else startRandomExam();
+}
+
+function goMenu(){
+  if(tick) clearInterval(tick);
+  hide('exam'); hide('side'); hide('summary'); hide('cats'); hide('exams'); hide('parts');
+  show('menu'); refreshResume(); window.scrollTo(0,0);
+}
+
+function save(){
+  try{
+    const ids = questions.map(q=> (q && q.orig) ? (q.orig - 1) : BANK.indexOf(q));
+    localStorage.setItem(KEY, JSON.stringify({mode, answers, pos, totalSeconds, remaining, ids}));
+  }catch(e){}
+}
+function refreshResume(){ let has=false; try{has=!!localStorage.getItem(KEY);}catch(e){} $('resumeBtn').classList.toggle('hidden', !has); }
+function resumeExam(){
+  let s=null; try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  if(!s||!Array.isArray(s.ids)) return;
+  questions = s.ids.map(i=> (BANK[i] ? Object.assign({}, BANK[i], {orig: i+1}) : null)).filter(Boolean);
+  answers = s.answers || questions.map(()=>null);
+  pos = Math.min(s.pos||0, questions.length-1);
+  totalSeconds = s.totalSeconds||0;
+  remaining = (typeof s.remaining==='number') ? s.remaining : (TOTAL_EXAM_SECONDS - totalSeconds);
+  mode = s.mode || {type:'random'};
+  finished=false;
+  hide('menu'); hide('cats'); hide('exams'); hide('parts'); hide('summary'); show('exam'); show('side');
+  render(); startTimer();
+}
+
+(function(){
+  // רשת המבחנים נבנית דינמית בעת בחירת סוג
+  const list=$('catlist');
+  if(list){
+    CATS.forEach(c=>{
+      const b=document.createElement('button'); b.className='cat-btn';
+      b.innerHTML='<span>'+esc(c.name)+' <span style="color:#888;font-weight:400">('+(c.group)+')</span></span><span class="n">'+c.count+' שאלות · '+c.parts+' חלקים</span>';
+      b.onclick=()=>showParts(c.id);
+      list.appendChild(b);
+    });
+  }
+})();
+
+window.addEventListener('load', function(){ requireAuth(); });
+</script>
 </body>
 </html>
