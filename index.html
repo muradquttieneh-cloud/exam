@@ -137,15 +137,8 @@ function applyWatermark(text){
     + '.menu-btn[style*="background:#0a7a52"]{background-color:rgba(10,122,82,0.88) !important; color:#fff !important;}';
 }
 function updateUserWatermark(){
-  const a = (typeof getAuth === 'function') ? getAuth() : null;
-  let text = 'קוטינה מראד';
-  if(a && a.phone){
-    const who = (a.name ? (a.name + ' ') : '') + a.phone;
-    text = who + '   ' + who + '   ' + who;
-  } else {
-    text = 'קוטינה מראד   קוטינה מראד   קוטינה מראד';
-  }
-  applyWatermark(text);
+  // العلامة المائية ثابتة باسم المالك فقط
+  applyWatermark('קוטינה מראד   קוטינה מראד   קוטינה מראד');
 }
 document.addEventListener('DOMContentLoaded', function(){
   updateUserWatermark();
@@ -155,8 +148,13 @@ document.addEventListener('DOMContentLoaded', function(){
 </head>
 <body>
 <header>
-  <h1>מבחן נייד – ניהול הבנייה</h1>
-  <div class="sub">מבחנים לפי סוג · 50 שאלות · 90 דקות · בחירה אקראית בכל ניסיון</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+    <div>
+      <h1>מבחן נייד – ניהול הבנייה</h1>
+      <div class="sub">מבחנים לפי סוג · 50 שאלות · 90 דקות · בחירה אקראית בכל ניסיון</div>
+    </div>
+    <div id="headerUser" style="font-size:12px;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:8px;white-space:nowrap;display:none"></div>
+  </div>
 </header>
 <main>
 
@@ -401,6 +399,8 @@ function updateWatermark(){
   if(wm) wm.textContent = label;
   const wm2=document.getElementById('wm2');
   if(wm2) wm2.textContent = label;
+  const hu=document.getElementById('headerUser');
+  if(hu){ if(a){ hu.style.display='block'; hu.textContent = (a.name ? (a.name + ' | ') : '') + a.phone; } else { hu.style.display='none'; hu.textContent=''; } }
 }
 
 let questions = [];
