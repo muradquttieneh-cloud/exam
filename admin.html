@@ -53,6 +53,16 @@ th,td{padding:8px;border-bottom:1px solid #e6ecf2;text-align:right;font-size:14p
 </div>
 
 <div class="card">
+  <h2>حفظ مباشر على الموقع (GitHub)</h2>
+  <p class="muted">اختياري: ضع GitHub Token مرة واحدة ليعمل زر الحفظ المباشر. يُحفظ على جهازك فقط.</p>
+  <label>GitHub Token</label>
+  <input id="ghToken" placeholder="ghp_..." type="password">
+  <button class="gray" onclick="saveToken()">حفظ التوكن على هذا الجهاز</button>
+  <button class="green" onclick="saveToGitHub()">حفظ الأرقام على الموقع مباشرة</button>
+  <p class="muted" id="ghmsg"></p>
+</div>
+
+<div class="card">
   <h2>الأرقام المسجلة</h2>
   <input id="search" placeholder="بحث بالاسم أو الرقم..." oninput="render()">
   <p id="stats" class="muted stat"></p>
@@ -65,6 +75,9 @@ th,td{padding:8px;border-bottom:1px solid #e6ecf2;text-align:right;font-size:14p
 <script>
 const IDX_KEY='admin-codes-index-v1';
 const LINK_KEY='admin-exam-link-v1';
+const GH_TOKEN_KEY='admin-gh-token-v1';
+const GH_REPO='muradquttieneh-cloud/exam';
+const GH_FILE='allowed.json';
 
 function normalizePhone(p){
   p=String(p||'').trim().replace(/[^0-9]/g,'');
@@ -179,6 +192,37 @@ function copyNums(){
   else { const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); document.getElementById('msg').textContent='تم نسخ الأرقام'; }
 }
 const SEED = [{"p": "0543400235", "name": ""}, {"p": "0522997678", "name": ""}, {"p": "0524058259", "name": ""}, {"p": "0522372235", "name": ""}, {"p": "0585981503", "name": ""}, {"p": "0533305971", "name": ""}, {"p": "0532315201", "name": ""}, {"p": "0529540022", "name": ""}, {"p": "0507971515", "name": ""}, {"p": "0523814656", "name": ""}, {"p": "0505725175", "name": ""}, {"p": "0586515747", "name": ""}, {"p": "0522875873", "name": ""}, {"p": "0522571376", "name": ""}, {"p": "0508787710", "name": ""}, {"p": "0524722666", "name": ""}, {"p": "0524817648", "name": ""}, {"p": "0524887208", "name": ""}, {"p": "0528079592", "name": ""}, {"p": "0504991365", "name": ""}, {"p": "0528007932", "name": ""}, {"p": "0537416109", "name": ""}, {"p": "0526061850", "name": ""}, {"p": "0548146337", "name": ""}, {"p": "0522792388", "name": ""}, {"p": "0544287352", "name": ""}, {"p": "0522153944", "name": ""}, {"p": "0525224617", "name": ""}, {"p": "0523825074", "name": ""}, {"p": "0525300466", "name": ""}];
+
+function saveToken(){
+  const t=document.getElementById('ghToken').value.trim();
+  if(!t){ document.getElementById('ghmsg').textContent='أدخل التوكن أولاً'; return; }
+  try{ localStorage.setItem(GH_TOKEN_KEY, t); }catch(e){}
+  document.getElementById('ghmsg').textContent='تم حفظ التوكن على هذا الجهاز.';
+}
+function getToken(){ try{ return localStorage.getItem(GH_TOKEN_KEY)||document.getElementById('ghToken').value.trim()||''; }catch(e){ return document.getElementById('ghToken').value.trim(); } }
+async function saveToGitHub(){
+  const msg=document.getElementById('ghmsg');
+  const token=getToken();
+  if(!token){ msg.textContent='ضع GitHub Token أولاً.'; return; }
+  msg.textContent='جاري الحفظ على GitHub...';
+  try{
+    const api='https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_FILE;
+    // get current sha
+    const getR = await fetch(api, {headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'}});
+    if(!getR.ok){ const t=await getR.text(); throw new Error('فشل قراءة الملف: '+getR.status+' '+t); }
+    const cur = await getR.json();
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(INDEX.map(function(r){ return {p:r.p,name:r.name||''}; }), null, 0))));
+    const putR = await fetch(api, {
+      method:'PUT',
+      headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'},
+      body: JSON.stringify({message:'Update allowed numbers', content: content, sha: cur.sha, branch:'main'})
+    });
+    if(!putR.ok){ const t=await putR.text(); throw new Error('فشل الحفظ: '+putR.status+' '+t); }
+    msg.textContent='تم الحفظ على الموقع بنجاح ✅ (قد يحتاج دقيقة للتحديث)';
+  }catch(e){
+    msg.textContent='خطأ: '+(e && e.message ? e.message : e);
+  }
+}
 (function(){
   // تحميل الأرقام المخزنة
   const cur = loadIndex();
@@ -193,6 +237,7 @@ const SEED = [{"p": "0543400235", "name": ""}, {"p": "0522997678", "name": ""}, 
     saveIndex();
   }
   document.getElementById('examLink').value=getLink();
+  try{ const t=localStorage.getItem(GH_TOKEN_KEY); if(t) document.getElementById('ghToken').value=t; }catch(e){}
   render();
 })();
 </script>
