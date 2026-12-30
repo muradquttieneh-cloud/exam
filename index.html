@@ -633,10 +633,10 @@ function showResults(){
   $('score').textContent = 'ציון: '+correct+' / '+questions.length;
   $('reslist').innerHTML = rows;
 
-  // ====== زر مشاركة النتيجة عبر واتساب ======
+  // ====== زر مشاركة النتيجة كصورة (غير قابلة للتعديل) ======
   if (!$('whatsappShareBtn')) {
     const shareBtn = document.createElement('button');
-    shareBtn.textContent = 'שתף תוצאה ב-WhatsApp';
+    shareBtn.textContent = 'שתף תוצאה כתמונה';
     shareBtn.id = 'whatsappShareBtn';
     shareBtn.className = 'btnblock';
     shareBtn.style.background = '#25d366';
@@ -646,30 +646,69 @@ function showResults(){
     shareBtn.style.display = 'block';
     shareBtn.style.border = 'none';
     shareBtn.style.borderRadius = '8px';
-    shareBtn.onclick = function(){
+    shareBtn.onclick = async function(){
       try {
         const a = getAuth();
         let kindName = '';
-        if(mode && mode.section){
-          kindName = SECTIONS[mode.section]?.name || '';
-        } else {
-          kindName = mode && mode.type==='section' ? '' : '';
-        }
+        if(mode && mode.section){ kindName = SECTIONS[mode.section]?.name || ''; }
         const name = a && a.name ? a.name : '';
         const phone = a && a.phone ? a.phone : '';
-        const scoreStr = correct + ' מתוך ' + questions.length;
+        const scoreStr = correct + ' / ' + questions.length;
         let minutes = Math.floor(totalSeconds / 60);
         let seconds = totalSeconds % 60;
         let timeStr = minutes+' דקות' + (seconds>0?(' '+seconds+' שניות'):'');
-        let msg = 'תוצאה במבחן '+kindName+':%0A';
-        if(name) msg += 'שם: '+name+'%0A';
-        if(phone) msg += 'נייד: '+phone+'%0A';
-        msg += 'ציון: '+scoreStr+'%0A';
-        msg += 'משך: '+timeStr+'%0A';
-        // (ללא קישור)
-        const waUrl = 'https://wa.me/?text=' + encodeURIComponent(msg.replace(/%0A/g,"\n"));
-        window.open(waUrl, '_blank');
-      } catch(e) { alert('שגיאת שיתוף: '+e); }
+        const now = new Date();
+        const dateStr = now.toLocaleString('he-IL');
+
+        // draw result card as image
+        const W = 900, H = 520;
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        // bg
+        ctx.fillStyle = '#f6fbff'; ctx.fillRect(0,0,W,H);
+        // header bar
+        ctx.fillStyle = '#142d48'; ctx.fillRect(0,0,W,90);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px Arial'; ctx.textAlign = 'right';
+        ctx.fillText('תוצאת מבחן - ניהול הבנייה', W-40, 56);
+        // card
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#dbe3ec'; ctx.lineWidth = 2;
+        roundRect(ctx, 40, 130, W-80, 300, 18); ctx.fill(); ctx.stroke();
+        // rows
+        ctx.textAlign = 'right'; ctx.fillStyle = '#17283d'; ctx.font = '28px Arial';
+        let y = 185;
+        function row(label, value){
+          ctx.fillStyle='#536779'; ctx.font='24px Arial'; ctx.fillText(label, W-80, y);
+          ctx.fillStyle='#17283d'; ctx.font='bold 28px Arial'; ctx.fillText(value, W-320, y);
+          y += 52;
+        }
+        row('סוג מבחן:', kindName || '-');
+        row('שם:', name || '-');
+        row('טלפון:', phone || '-');
+        row('ציון:', scoreStr);
+        row('משך:', timeStr);
+        // footer
+        ctx.fillStyle = '#536779'; ctx.font = '20px Arial'; ctx.textAlign = 'center';
+        ctx.fillText(dateStr + '   |   קוטינה מראד', W/2, 475);
+
+        function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+        const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+        const file = new File([blob], 'exam-result.png', {type:'image/png'});
+
+        // try native share (mobile) with image
+        if (navigator.canShare && navigator.canShare({files:[file]})) {
+          await navigator.share({files:[file], title:'תוצאת מבחן', text:'תוצאת מבחן'});
+          return;
+        }
+        // fallback: download image
+        const url = URL.createObjectURL(blob);
+        const aLink = document.createElement('a');
+        aLink.href = url; aLink.download = 'exam-result.png';
+        document.body.appendChild(aLink); aLink.click(); aLink.remove();
+        URL.revokeObjectURL(url);
+        alert('התמונה הורדה. אפשר לשלוח אותה ב-WhatsApp כתמונה.');
+      } catch(e) { if(e && e.name==='AbortError') return; alert('שגיאת שיתוף: '+(e&&e.message?e.message:e)); }
     };
     $('summary').appendChild(shareBtn);
   }
