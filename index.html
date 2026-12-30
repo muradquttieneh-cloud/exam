@@ -666,7 +666,7 @@ function showResults(){
         if(phone) msg += 'נייד: '+phone+'%0A';
         msg += 'ציון: '+scoreStr+'%0A';
         msg += 'משך: '+timeStr+'%0A';
-        msg += '%0Ahttps://muradquttieneh-cloud.github.io/exam/';
+        // (ללא קישור)
         const waUrl = 'https://wa.me/?text=' + encodeURIComponent(msg.replace(/%0A/g,"\n"));
         window.open(waUrl, '_blank');
       } catch(e) { alert('שגיאת שיתוף: '+e); }
